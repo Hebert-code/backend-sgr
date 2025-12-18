@@ -1,59 +1,123 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 📊 Backend SGR (Sistema de Gestão de Recursos)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
 
-## About Laravel
+Este é o núcleo do **Sistema de Gestão de Recursos**, uma API construída com Laravel para gerenciar o inventário, alocação e monitoramento de recursos.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🛠 Tecnologias & Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+O projeto utiliza o que há de mais moderno no ecossistema PHP:
 
-## Learning Laravel
+* **Linguagem:** PHP 8.2+
+* **Framework:** Laravel 11.x
+* **Banco de Dados:** PostgreSQL (Produção) / MySQL
+* **Containerização:** Docker & Docker Compose
+* **Gerenciador de Dependências:** Composer 2.0+
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 📋 Pré-requisitos
 
-## Laravel Sponsors
+Antes de começar, verifique se você possui as seguintes ferramentas instaladas:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+| Ferramenta | Versão Recomendada |
+| :--- | :--- |
+| **Docker** | 20.10+ |
+| **PHP** | 8.2+ |
+| **Composer** | 2.x |
+| **PostgreSQL** | 14+ |
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## 🚀 Como Executar o Projeto
 
-## Contributing
+Escolha a forma que melhor se adapta ao seu ambiente de desenvolvimento:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 🐋 Opção 1: Via Docker (Recomendado)
 
-## Code of Conduct
+O ambiente Docker já configura o servidor web, o PHP e o banco de dados automaticamente.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+# Sobe os containers
+docker-compose up -d --build
 
-## Security Vulnerabilities
+# Instala as dependências do PHP
+docker-compose exec app composer install
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# Configura o ambiente
+docker-compose exec app cp .env.example .env
+docker-compose exec app php artisan key:generate
 
-## License
+# Executa as migrações e popula o banco
+docker-compose exec app php artisan migrate --seed
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 💻 Opção 2: Instalação Local
+
+Se preferir rodar sem containers, certifique-se de que seu serviço de banco de dados esteja ativo.
+
+```bash
+# 1. Instalar dependências
+composer install
+
+# 2. Configurar variáveis de ambiente
+cp .env.example .env
+php artisan key:generate
+
+# 3. Preparar banco de dados
+php artisan migrate --seed
+
+# 4. Iniciar servidor
+php artisan serve
+```
+Acesso: http://localhost:8000
+
+## 📁 Estrutura do Projeto
+
+```
+backend-sgr/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   └── Middleware/
+│   ├── Models/
+│   └── Providers/
+├── bootstrap/
+├── config/
+├── database/
+│   ├── migrations/
+│   ├── seeders/
+│   └── factories/
+├── docker/
+│   ├── nginx/
+│   └── php/
+├── public/
+│   └── index.php
+├── resources/
+│   ├── css/
+│   ├── js/
+│   └── views/
+├── routes/
+│   ├── web.php
+│   ├── api.php
+│   └── console.php
+├── storage/
+│   ├── app/
+│   ├── framework/
+│   └── logs/
+├── tests/
+│   ├── Feature/
+│   └── Unit/
+├── vendor/
+├── .env.example
+├── artisan
+├── composer.json
+├── docker-compose.yml
+├── phpunit.xml
+└── README.md
+```
